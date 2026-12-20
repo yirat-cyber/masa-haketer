@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המסע אל הכתר — שמואל א׳ ז׳–י׳</title>
+<meta name="claude:search" content="משחק חזרה למבחן בתנ״ך על שמואל א׳ פרקים ז׳–י׳. מטפסים במפה מאוירת של גבעות מתחנה לתחנה, ועונים על שאלות אמריקאיות, נכון או לא נכון, מי אמר, התאמת זוגות וסידור אירועים, ואתון חמודה מתקדמת הביתה עם כל תשובה נכונה. דומה למשחק טריוויה ולמפת שלבים במשחקי מובייל, עם כוכבים, רצפים וכתר לאיסוף.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#4a9be0,#101c38);--sun:light-dark(#ffd457,#efe6c8);--cloud:light-dark(#ffffff,#2a3a63);
+--h1:light-dark(#f2d79f,#3b3656);--h2:light-dark(#e4bb70,#2f2b45);--h3:light-dark(#cc9a4e,#241f33);
+--path:light-dark(#fff3d6,#5b5270);--olive:light-dark(#5f8a32,#35552e);--trunk:light-dark(#7a5a36,#4a3a2a);
+--house:light-dark(#f6e7c8,#4b4466);--houseD:light-dark(#d9bf8e,#39334f);
+--card:light-dark(#fffaf0,#18223b);--card2:light-dark(#ffffff,#202c4b);--tint:light-dark(#fff1cf,#28345a);
+--ink:light-dark(#1f1a14,#f3eee4);--mute:light-dark(#6b5f50,#b5b0c4);--line:light-dark(#ead9b4,#33406a);
+--blue:light-dark(#1d5fb8,#3a73c9);--sel:light-dark(#e6f0fc,#22355e);--gold:#f5b301;
+--ok:light-dark(#1d7f45,#5fd08f);--okbg:light-dark(#e3f6ea,#173a2a);--bad:light-dark(#c33a2b,#ff8a7a);--badbg:light-dark(#fde6e2,#43201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;gap:10px;color:#fff}
+.brand{display:flex;align-items:center;gap:8px;font:20px "Secular One",sans-serif;flex:1}
+.brand svg{width:34px;height:34px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:grid;place-items:center;color:#fff}
+.icon-btn svg{width:24px;height:24px}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.btn{min-height:48px;padding:10px 22px;border-radius:14px;border:2px solid transparent;font-weight:700;font-size:17px}
+.gold{background:var(--gold);color:#1f1a14;box-shadow:0 4px 0 #b88400}
+.gold:active{transform:translateY(3px);box-shadow:0 1px 0 #b88400}
+.gold:disabled{opacity:.45;cursor:default;transform:none}
+.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 light-dark(#123f7d,#22467d)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 4px;min-height:44px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* home */
+.home{display:grid;gap:22px}
+@media(min-width:900px){.home{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"hero map" "how map";align-items:start;column-gap:40px}.hero{grid-area:hero}.mapwrap{grid-area:map}.howp{grid-area:how}}
+.howp h3{font-size:22px;margin-bottom:12px}
+.howp .how{margin:0}
+.hero h1{color:#fff;font-size:clamp(40px,6vw,56px);margin:8px 0 6px}
+.hero>p{color:rgba(255,255,255,.9);margin:0 0 18px;font-size:18px}
+.panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.crownbox{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.crownbox svg{width:110px;height:110px;flex:none}
+.crownbox b{font:38px "Secular One",sans-serif;display:block;line-height:1}
+.crownbox span{color:var(--mute);font-size:15px}
+.jw{fill:var(--card);stroke:#a36f00;stroke-width:1.2}
+.jw.on{fill:var(--jc)}
+.how{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how svg{width:22px;height:22px;flex:none;margin-top:3px}
+.banner{background:var(--tint);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:500}
+.mapwrap{border-radius:30px;overflow:hidden;border:6px solid var(--card);box-shadow:0 8px 0 rgba(0,0,0,.14);max-width:440px;width:100%;margin-inline:auto}
+.map{position:relative;aspect-ratio:400/680;width:100%}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky{fill:var(--sky)}.sun{fill:var(--sun)}.cloud{fill:var(--cloud);opacity:.9}
+.hl1{fill:var(--h1)}.hl2{fill:var(--h2)}.hl3{fill:var(--h3)}
+.road{fill:none;stroke:var(--path);stroke-width:20;stroke-linecap:round}
+.road2{fill:none;stroke:var(--h3);stroke-width:3;stroke-dasharray:1 12;stroke-linecap:round;opacity:.8}
+.leaf{fill:var(--olive)}.trunk{fill:var(--trunk)}.house{fill:var(--house)}.houseD{fill:var(--houseD)}
+.nst{fill:#fff;opacity:0}
+:root[data-theme=dark] .nst{opacity:.9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nst{opacity:.9}}
+.node{position:absolute;transform:translate(-50%,-32px);width:150px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0}
+.ring{width:64px;height:64px;border-radius:50%;background:var(--card);border:4px solid #fff;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:transform .15s}
+.node:hover .ring{transform:scale(1.08)}
+.ring svg{width:40px;height:40px}
+.node.done .ring{border-color:var(--gold)}
+.node.next .ring{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 0 rgba(245,179,1,.8)}60%{box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 14px rgba(245,179,1,0)}}
+.lab{background:var(--card);border-radius:12px;padding:4px 10px 5px;font-size:14px;line-height:1.25;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.lab b{display:block;font:400 15px "Secular One",sans-serif}
+.st{display:flex;justify-content:center;gap:1px;margin-top:2px}
+.st svg{width:14px;height:14px}
+.star{fill:var(--line)}.star.on{fill:var(--gold)}
+
+/* intro */
+.sheet{max-width:720px;margin:0 auto;background:var(--card);border-radius:26px;padding:24px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.sheet-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.sheet-head .ring{flex:none}
+.sheet-head p{margin:0;color:var(--mute);font-weight:500}
+.sheet-head h2{font-size:clamp(30px,5vw,40px)}
+.sheet h3{font-size:21px;margin:6px 0 10px}
+.facts{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px}
+.facts li{background:var(--tint);border-radius:12px;padding:10px 14px}
+
+/* play */
+.play{max-width:780px;margin:0 auto}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fff}
+.hud h2{flex:1 1 180px;font-size:21px}
+.pill{border-radius:99px;padding:6px 12px;font-weight:700;background:rgba(0,0,0,.22);display:flex;gap:6px;align-items:center;min-height:36px}
+.pill.g{background:var(--gold);color:#1f1a14}
+.pill svg{width:18px;height:18px}
+.backbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:12px;min-height:44px;padding:8px 14px;font-weight:700}
+.track{position:relative;height:96px;margin:12px 0 14px;border-radius:20px;overflow:hidden;background:var(--h2)}
+.track:before{content:"";position:absolute;inset-inline:0;bottom:0;height:22px;background:var(--h3)}
+.track .hm{position:absolute;inset-inline-end:10px;bottom:10px;width:64px;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}
+.track .hm svg{width:58px;height:52px;display:block;margin:0 auto}
+.donk{position:absolute;bottom:12px;inset-inline-start:calc(8px + var(--p,0) * (100% - 170px));width:84px;transition:inset-inline-start .7s cubic-bezier(.3,1.4,.6,1)}
+.donk svg{width:84px;height:78px;display:block}
+.donk.hop svg{animation:hop .55s}
+.donk.sad svg{animation:sad .5s}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-22px) rotate(-6deg)}70%{transform:translateY(0)}85%{transform:translateY(-6px)}}
+@keyframes sad{0%,100%{transform:translateX(0)}20%{transform:translateX(5px)}40%{transform:translateX(-5px)}60%{transform:translateX(4px)}80%{transform:translateX(-3px)}}
+.count{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;color:var(--ink);background:var(--card);border-radius:99px;padding:2px 10px}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.qtype{display:inline-block;margin:0 0 10px;font-size:14px;font-weight:700;color:var(--blue);background:var(--sel);border-radius:99px;padding:3px 12px}
+.qtext{font-size:clamp(22px,3.4vw,27px);line-height:1.3;margin-bottom:16px}
+.quote,.item{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:var(--tint);font:400 clamp(21px,3.2vw,25px)/1.45 "Secular One",sans-serif;text-align:center}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opts.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt,.mk,.mv,.chip,.slot{display:block;width:100%;text-align:start;background:var(--card2);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 16px;font-size:18px;font-weight:500;line-height:1.4;min-height:56px;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opts.two .opt,.opts.four .opt{text-align:center;font-size:20px}
+.opt:hover:not(:disabled),.mk:hover:not(:disabled),.mv:hover:not(:disabled),.chip:hover,.slot:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled,.mk:disabled,.mv:disabled,.slot:disabled{cursor:default}
+.opts.dim .opt:not(.ok):not(.bad){opacity:.55}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important;box-shadow:0 3px 0 var(--ok)!important}
+.bad{background:var(--badbg)!important;border-color:var(--bad)!important;box-shadow:0 3px 0 var(--bad)!important}
+.hint{margin:-6px 0 12px;color:var(--mute);font-size:15px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.col{display:grid;gap:10px;align-content:start}
+.mk,.mv{font-size:16px;padding:11px 12px}
+.mk{font-weight:700}
+.mk.sel,.mv.sel{border-color:var(--blue);background:var(--sel)}
+.mk.ok,.mv.ok{box-shadow:inset -9px 0 0 var(--pc,var(--ok))!important}
+[data-pair="1"]{--pc:#1d5fb8}[data-pair="2"]{--pc:#d6336c}[data-pair="3"]{--pc:#e8590c}[data-pair="4"]{--pc:#0ca5b0}
+.shake{animation:sad .45s}
+.slots{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.slot{display:flex;align-items:center;gap:12px;font-size:17px;min-height:52px;padding:9px 12px}
+.slot b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1f1a14;display:grid;place-items:center;font-size:16px}
+.slot.empty{border-style:dashed;box-shadow:none;color:var(--mute);background:transparent;min-height:46px;padding-block:6px}
+.slot.empty b{background:var(--line);color:var(--mute)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{width:auto;font-size:16px;min-height:48px;padding:10px 14px;background:var(--tint)}
+.fb{margin-top:14px;border-radius:22px;padding:16px 20px 18px;background:var(--card);border:4px solid var(--ok);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.fb.no{border-color:var(--bad)}
+.fbh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fbh h3{font-size:27px;color:var(--ok)}
+.fb.no .fbh h3{color:var(--bad)}
+.pts{background:var(--gold);color:#1f1a14;border-radius:99px;padding:3px 14px;font-weight:700}
+.fb p{margin:6px 0}
+.fb .note{color:var(--mute);font-size:15px}
+.fb ol{margin:6px 0;padding-inline-start:22px}
+.fb .btn{margin-top:10px;width:100%}
+
+/* end */
+.end{text-align:center}
+.end .ring{margin:0 auto 10px;width:84px;height:84px}
+.end .ring svg{width:54px;height:54px}
+.end h2{font-size:clamp(28px,5vw,38px)}
+.bigstars{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.bigstars svg{width:62px;height:62px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.stats div{background:var(--tint);border-radius:14px;padding:10px 6px}
+.stats b{display:block;font:30px "Secular One",sans-serif;line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+.miss{text-align:start;margin-bottom:18px}
+.miss h3{font-size:22px;margin-bottom:8px}
+.miss ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.miss li{border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.miss p{margin:0}.mq{font-weight:700}.ma{color:var(--mute);font-size:15px;margin-top:4px!important}
+.ma b{color:var(--ink)}
+.perfect{font-size:20px;font-weight:700;color:var(--ok)}
+.end .row{justify-content:center}
+.cf{position:fixed;top:-14px;width:10px;height:14px;z-index:50;border-radius:2px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){main{padding:12px}.card,.sheet,.panel{padding:16px}.ring{width:58px;height:58px}.ring svg{width:36px;height:36px}.node{transform:translate(-50%,-29px);width:136px}.opt{font-size:17px}.track{height:88px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="donk" viewBox="0 -14 122 114">
+  <path d="M97 46 Q109 52 111 70" fill="none" stroke="#6b5a4a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="111" cy="73" rx="4" ry="6.5" fill="#4a3d31"/>
+  <rect x="41" y="57" width="8" height="33" rx="3" fill="#94847a"/><rect x="53" y="59" width="8" height="31" rx="3" fill="#7f6f64"/>
+  <rect x="82" y="57" width="8" height="33" rx="3" fill="#94847a"/><rect x="93" y="59" width="8" height="31" rx="3" fill="#7f6f64"/>
+  <rect x="40" y="86" width="10" height="5" rx="2" fill="#3b312a"/><rect x="52" y="86" width="10" height="5" rx="2" fill="#3b312a"/><rect x="81" y="86" width="10" height="5" rx="2" fill="#3b312a"/><rect x="92" y="86" width="10" height="5" rx="2" fill="#3b312a"/>
+  <ellipse cx="71" cy="51" rx="32" ry="18" fill="#a8978a"/>
+  <ellipse cx="71" cy="61" rx="22" ry="7" fill="#d6cabd"/>
+  <path d="M47 46 L30 20 L44 13 L60 40 Z" fill="#a8978a"/>
+  <path d="M43 12 L60 39" stroke="#4a3d31" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="25" cy="25" rx="18" ry="10.5" transform="rotate(-35 25 25)" fill="#a8978a"/>
+  <ellipse cx="12" cy="34" rx="8.5" ry="7.5" fill="#d6cabd"/>
+  <circle cx="8.5" cy="33" r="1.5" fill="#3b312a"/>
+  <path d="M7 38 Q11 41 15 39" fill="none" stroke="#3b312a" stroke-width="1.3" stroke-linecap="round"/>
+  <ellipse cx="38" cy="4" rx="4" ry="12.5" transform="rotate(20 38 4)" fill="#968578"/>
+  <ellipse cx="31" cy="2" rx="4.8" ry="13.5" transform="rotate(8 31 2)" fill="#a8978a"/>
+  <ellipse cx="31" cy="3" rx="2.1" ry="8.5" transform="rotate(8 31 3)" fill="#e8b4a8"/>
+  <circle cx="27" cy="20" r="2.6" fill="#1f1a14"/><circle cx="27.9" cy="19.2" r=".9" fill="#fff"/>
+ </symbol>
+ <symbol id="starp" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.6 21l1.6-7.1L1.8 9.1 9 8.4z"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36 L9 14 L18 23 L24 9 L30 23 L39 14 L41 36 Z" fill="#f5b301" stroke="#a36f00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="35" width="34" height="6" rx="2" fill="#e09a00" stroke="#a36f00" stroke-width="2"/></svg>המסע אל הכתר</div>
+ <button class="icon-btn" id="snd" aria-label="צליל" aria-pressed="true"></button>
+</header>
+
+<main>
+ <section id="home" class="home">
+  <div class="hero">
+   <h1>המסע אל הכתר</h1>
+   <p>משחק חזרה למבחן בתנ״ך · <span style="white-space:nowrap">שמואל א׳, פרקים ז׳–י׳</span></p>
+   <div class="panel">
+    <div class="crownbox">
+     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 L7 12 L17 22 L24 7 L31 22 L41 12 L43 37 Z" fill="#f5b301" stroke="#a36f00" stroke-width="1.6" stroke-linejoin="round"/><rect x="5" y="36" width="38" height="7" rx="2" fill="#e09a00" stroke="#a36f00" stroke-width="1.6"/><circle id="jz" class="jw" cx="11" cy="31" r="2.8" style="--jc:#1d5fb8"/><circle id="jh" class="jw" cx="17.5" cy="29" r="2.8" style="--jc:#d6336c"/><circle id="jk" class="jw" cx="24" cy="27" r="3.6" style="--jc:#ffffff"/><circle id="jt" class="jw" cx="30.5" cy="29" r="2.8" style="--jc:#2f9e44"/><circle id="jy" class="jw" cx="37" cy="31" r="2.8" style="--jc:#e8590c"/></svg>
+     <div><b id="tot">0 / 15</b><span>כוכבים. כל תחנה שתסיים מוסיפה אבן חן לכתר.</span></div>
+    </div>
+    <div class="banner" id="banner" hidden></div>
+    <div class="row">
+     <button class="btn gold" id="go">יאללה, מתחילים!</button>
+     <button class="btn blue" id="rev" hidden></button>
+    </div>
+    <button class="link" id="reset">איפוס התקדמות</button>
+   </div>
+  </div>
+  <div class="mapwrap">
+   <div class="map">
+    <svg viewBox="0 0 400 680" aria-hidden="true">
+     <rect class="sky" width="400" height="680"/>
+     <g class="nst"><circle cx="30" cy="36" r="1.6"/><circle cx="128" cy="24" r="1.2"/><circle cx="182" cy="62" r="1.5"/><circle cx="246" cy="22" r="1.1"/><circle cx="352" cy="110" r="1.4"/><circle cx="380" cy="30" r="1.6"/><circle cx="28" cy="140" r="1.2"/><circle cx="300" cy="150" r="1.1"/></g>
+     <circle class="sun" cx="72" cy="80" r="30"/>
+     <g class="cloud"><ellipse cx="300" cy="62" rx="36" ry="12"/><ellipse cx="320" cy="53" rx="20" ry="13"/><ellipse cx="283" cy="56" rx="16" ry="10"/></g>
+     <g class="cloud"><ellipse cx="140" cy="168" rx="26" ry="9"/><ellipse cx="154" cy="161" rx="15" ry="9"/></g>
+     <path class="hl1" d="M0 250 C70 228 150 128 215 116 C280 128 330 210 400 226 V680 H0Z"/>
+     <path class="hl2" d="M0 335 C90 302 170 362 250 338 C320 316 360 302 400 308 V680 H0Z"/>
+     <path class="hl3" d="M0 495 C100 455 190 505 280 476 C340 456 370 458 400 462 V680 H0Z"/>
+     <g transform="translate(330 268)"><rect class="house" x="0" y="0" width="26" height="18"/><rect class="houseD" x="0" y="-3" width="26" height="4"/><rect class="houseD" x="10" y="8" width="7" height="10" rx="3"/><rect class="house" x="22" y="6" width="22" height="12"/><rect class="houseD" x="22" y="3" width="22" height="4"/></g>
+     <path class="road" d="M330 690 C320 612 300 592 300 560 C300 500 110 510 110 450 C110 390 290 400 290 330 C290 270 115 280 115 215 C115 152 215 152 215 88"/>
+     <path class="road2" d="M330 690 C320 612 300 592 300 560 C300 500 110 510 110 450 C110 390 290 400 290 330 C290 270 115 280 115 215 C115 152 215 152 215 88"/>
+     <g transform="translate(200 628)"><path d="M-9 18 L-7 -6 Q0 -16 7 -6 L9 18Z" fill="#a7a29a" stroke="#6f6a62" stroke-width="1.6"/><path d="M-4 0h8M-4 6h6" stroke="#6f6a62" stroke-width="1.5" stroke-linecap="round"/></g>
+     <use href="#donk" x="26" y="312" width="66" height="62"/>
+     <g transform="translate(46 418)"><rect class="trunk" x="-3" y="0" width="6" height="16"/><circle class="leaf" cy="-4" r="13"/><circle class="leaf" cx="-10" cy="2" r="9"/><circle class="leaf" cx="10" cy="2" r="9"/></g>
+     <g transform="translate(372 392)"><rect class="trunk" x="-3" y="0" width="6" height="16"/><circle class="leaf" cy="-4" r="12"/><circle class="leaf" cx="-9" cy="2" r="8"/><circle class="leaf" cx="9" cy="2" r="8"/></g>
+     <g transform="translate(46 640)"><rect class="trunk" x="-3" y="0" width="6" height="18"/><circle class="leaf" cy="-4" r="15"/><circle class="leaf" cx="-11" cy="3" r="10"/><circle class="leaf" cx="11" cy="3" r="10"/></g>
+     <g transform="translate(372 600)"><rect class="trunk" x="-3" y="0" width="6" height="16"/><circle class="leaf" cy="-4" r="13"/><circle class="leaf" cx="-10" cy="2" r="9"/><circle class="leaf" cx="10" cy="2" r="9"/></g>
+     <g transform="translate(30 262)"><rect class="trunk" x="-2" y="0" width="4" height="11"/><circle class="leaf" cy="-3" r="9"/><circle class="leaf" cx="-7" cy="1" r="6"/><circle class="leaf" cx="7" cy="1" r="6"/></g>
+     <g transform="translate(205 395)"><rect class="trunk" x="-2" y="0" width="4" height="11"/><circle class="leaf" cy="-3" r="9"/><circle class="leaf" cx="-7" cy="1" r="6"/><circle class="leaf" cx="7" cy="1" r="6"/></g>
+    </svg>
+    <div id="nodes"></div>
+   </div>
+  </div>
+  <div class="panel howp">
+   <h3>איך משחקים?</h3>
+   <ul class="how">
+     <li><svg viewBox="0 0 24 24"><use href="#starp" class="star on"/></svg><span>כל תחנה במפה היא פרק. לפני שמתחילים יש תזכורת קצרה של הדברים החשובים.</span></li>
+     <li><svg viewBox="0 0 24 24"><use href="#starp" class="star on"/></svg><span>כל תשובה נכונה מקדמת את האתון הביתה. כמה תשובות נכונות ברצף נותנות בונוס!</span></li>
+     <li><svg viewBox="0 0 24 24"><use href="#starp" class="star on"/></svg><span>טעית? לא נורא. יופיע הסבר, והשאלה תחזור בסוף השלב.</span></li>
+     <li><svg viewBox="0 0 24 24"><use href="#starp" class="star on"/></svg><span>בסוף מחכה אתגר הכתר: שאלות מכל הפרקים וציר הזמן.</span></li>
+    </ul>
+  </div>
+ </section>
+
+ <section id="intro" hidden>
+  <div class="sheet">
+   <div class="sheet-head"><span class="ring" id="in-icon"></span><div><p id="in-ch"></p><h2 id="in-title"></h2></div></div>
+   <h3>מה חשוב לזכור?</h3>
+   <ul class="facts" id="in-facts"></ul>
+   <div class="row"><button class="btn gold" id="in-go">יאללה, למשחק!</button><button class="btn ghost" id="in-back">חזרה למפה</button><span id="in-n" style="color:var(--mute)"></span></div>
+  </div>
+ </section>
+
+ <section id="play" class="play" hidden>
+  <div class="hud">
+   <button class="backbtn" id="h-map">למפה</button>
+   <h2 id="h-title"></h2>
+   <span class="pill" id="h-streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff8a00"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 2 0 2-2z" fill="#ffd457"/></svg>רצף <span id="h-sn"></span></span>
+   <span class="pill g"><span id="h-score">0</span> נק׳</span>
+  </div>
+  <div class="track" id="track">
+   <span class="count" id="h-count"></span>
+   <div class="donk" id="donk"><svg viewBox="0 -14 122 114" aria-hidden="true"><use href="#donk"/></svg></div>
+   <div class="hm" aria-hidden="true"><svg viewBox="0 0 60 54"><rect x="6" y="18" width="48" height="34" rx="2" fill="#f3e2bf" stroke="#9c7b4b" stroke-width="2"/><rect x="3" y="13" width="54" height="7" rx="2" fill="#c99a5a"/><path d="M24 52 V38 a6 6 0 0 1 12 0 V52Z" fill="#7a5a36"/><rect x="12" y="26" width="8" height="7" fill="#7a5a36"/></svg>הביתה</div>
+  </div>
+  <div class="card">
+   <p class="qtype" id="qtype"></p>
+   <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+   <div id="qbody"></div>
+  </div>
+  <div class="fb" id="fb" role="status" hidden>
+   <div class="fbh"><h3 id="fb-head"></h3><span class="pts" id="fb-pts"></span></div>
+   <div id="fb-body"></div>
+   <button class="btn gold" id="fb-next">המשך</button>
+  </div>
+ </section>
+
+ <section id="end" hidden>
+  <div class="sheet end">
+   <span class="ring" id="e-icon"></span>
+   <h2 id="e-title"></h2>
+   <div class="bigstars" id="e-stars"></div>
+   <div class="stats" id="e-stats"></div>
+   <div class="miss" id="e-miss"></div>
+   <div class="row">
+    <button class="btn gold" id="e-next"></button>
+    <button class="btn blue" id="e-again">שוב את השלב</button>
+    <button class="btn ghost" id="e-map">למפה</button>
+   </div>
+  </div>
+ </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ICON={
+ stone:'<svg viewBox="0 0 48 48"><path d="M14 42 L16 14 Q24 3 32 14 L34 42 Z" fill="#a7a29a" stroke="#6f6a62" stroke-width="2"/><path d="M19 20h10M19 26h8M19 32h9" stroke="#6f6a62" stroke-width="2" stroke-linecap="round"/><path d="M7 42h34" stroke="#5f8a32" stroke-width="4" stroke-linecap="round"/></svg>',
+ ask:'<svg viewBox="0 0 48 48"><path d="M7 36 L9 14 L18 23 L24 9 L30 23 L39 14 L41 36 Z" fill="#fff1cf" stroke="#c99549" stroke-width="2.5" stroke-dasharray="4 3" stroke-linejoin="round"/><text x="24" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1d5fb8" font-family="Rubik,Arial">?</text></svg>',
+ donkey:'<svg viewBox="0 -14 122 114"><use href="#donk"/></svg>',
+ oil:'<svg viewBox="0 0 48 48"><path d="M18 11h12v5l5 5v17a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V21l5-5z" fill="#d9a441" stroke="#8a5a1c" stroke-width="2"/><rect x="17" y="6" width="14" height="6" rx="2" fill="#8a5a1c"/><path d="M13 26h22" stroke="#8a5a1c" stroke-width="2"/><path d="M24 29c-3.5 4.5-3.5 8 0 9 3.5-1 3.5-4.5 0-9z" fill="#fff6cf"/></svg>',
+ crown:'<svg viewBox="0 0 48 48"><path d="M7 36 L9 14 L18 23 L24 9 L30 23 L39 14 L41 36 Z" fill="#f5b301" stroke="#a36f00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="35" width="34" height="6" rx="2" fill="#e09a00" stroke="#a36f00" stroke-width="2"/><circle cx="24" cy="29" r="3" fill="#d6336c"/><circle cx="15" cy="30" r="2.2" fill="#1d5fb8"/><circle cx="33" cy="30" r="2.2" fill="#2f9e44"/></svg>',
+ scroll:'<svg viewBox="0 0 48 48"><rect x="10" y="9" width="28" height="30" rx="3" fill="#fff1cf" stroke="#9c7b4b" stroke-width="2"/><rect x="6" y="6" width="36" height="6" rx="3" fill="#c99a5a"/><rect x="6" y="36" width="36" height="6" rx="3" fill="#c99a5a"/><path d="M15 19h18M15 24h14M15 29h16" stroke="#9c7b4b" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const starSvg=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#starp" class="star${on?' on':''}"/></svg>`;
+
+/* ---------- התוכן ---------- */
+const LV=[
+{id:'z',ch:'פרק ז׳',title:'אבן העזר',icon:'stone',done:'״עד הנה עזרנו ה׳״ — סיימת את פרק ז׳!',
+facts:['ארון ה׳ עובר מבית שמש לקריית יערים, לבית אבינדב. אלעזר בנו שומר עליו — עשרים שנה.','שמואל: להסיר את האלוהים הזרים ואת העשתרות, ולעבוד את ה׳ לבדו.','במצפה: שואבים מים ושופכים לפני ה׳, צמים, אומרים ״חטאנו לה׳״, ושמואל שופט אותם.','הפלשתים עולים. שמואל מקריב עולה ומתפלל — וה׳ מרעים בקול גדול על הפלשתים.','אבן העזר, בין המצפה ובין השן: ״עד הנה עזרנו ה׳״.','שמואל סובב כל שנה: בית אל, הגלגל והמצפה — וחוזר לביתו ברמה.'],
+qs:[
+{t:'mc',q:'לאן הובא ארון ברית ה׳ אחרי שהיה בבית שמש?',o:['קריית יערים','שילה','באר שבע','הגלגל'],w:'אנשי קריית יערים העלו את הארון לבית אבינדב שבגבעה.'},
+{t:'mc',q:'מי שמר על ארון ה׳ בקריית יערים?',o:['אלעזר בן אבינדב','יואל בן שמואל','שאול בן קיש','עלי הכהן'],w:'אנשי קריית יערים קידשו את אלעזר בן אבינדב כדי שישמור על ארון ה׳.'},
+{t:'mc',q:'כמה זמן נשאר הארון בקריית יערים?',o:['עשרים שנה','שבעה חודשים','ארבעים שנה','שלוש שנים'],w:'הארון נשאר בקריית יערים עשרים שנה, ובזמן הזה העם התגעגע לעבודת ה׳.'},
+{t:'match',q:'רש״י מביא שלושה פירושים למילה ״וינהו״. התאימו כל פירוש למשמעות שלו:',p:[['לשון המשכה','עם ישראל נמשך אחרי ה׳ וחזר ללכת בדרכיו'],['לשון יללה ואבל','התאבלו והצטערו על החטאים שלהם'],['לשון התאספות','התקבצו יחד כדי לעבוד את ה׳']],w:'שלושת הפירושים מתארים תהליך אחד: חזרה בתשובה, התקרבות לה׳ והתאחדות בעבודתו.'},
+{t:'mc',q:'מה ביקש שמואל מהעם כדי לחזור לה׳?',o:['להסיר את האלוהים הזרים ואת העשתרות','לבנות מקדש חדש','להחזיר את הארון לשילה','לצאת מיד למלחמה'],w:'שמואל אמר להם להסיר את האלוהים הזרים ואת העשתרות ולעבוד את ה׳ לבדו — והם שמעו בקולו.'},
+{t:'mc',q:'היכן ציווה שמואל את כל ישראל להתקבץ?',o:['במצפה','ברמה','בבית לחם','בבאר שבע'],w:'שמואל אסף את כל ישראל למצפה כדי להתפלל בעדם.'},
+{t:'mc',q:'מה לא עשו בני ישראל במצפה?',o:['תקעו בשופרות ויצאו בריקודים','שאבו מים ושפכו לפני ה׳','צמו','אמרו ״חטאנו לה׳״'],w:'במצפה שאבו מים ושפכו לפני ה׳, צמו, התוודו ״חטאנו לה׳״ — ושמואל שפט אותם.'},
+{t:'match',q:'מה פירוש המעשים במצפה? התאימו:',p:[['שפיכת המים — לפי רש״י','כניעה והשפלה לפני ה׳, כמו מים שנשפכים'],['שפיכת המים — לפי מצודת דוד','סמל לדמעות ולתפילה של בני ישראל'],['״וישפוט שמואל״','תיקון היחסים בין אדם לחברו']],w:'בני ישראל התכנסו במצפה כדי לחזור בתשובה, להתקרב לה׳ ולתקן את מעשיהם.'},
+{t:'mc',q:'למה עלו הפלשתים להילחם בישראל?',o:['חשבו שישראל מתאספים במצפה כדי לצאת נגדם למלחמה','רצו לקחת שוב את ארון ה׳','שמעו ששמואל הזקין','רצו לנקום על אבן העזר'],w:'כששמעו שישראל התקבצו במצפה, חשבו הפלשתים שזו הכנה למלחמה נגדם.'},
+{t:'mc',q:'בני ישראל פחדו מהפלשתים. מה עשה שמואל?',o:['הקריב עולה והתפלל לה׳ בעד ישראל','יצא בראש הצבא עם חרב','ברח לרמה','שלח את בניו להילחם'],w:'העם ביקש משמואל שלא יפסיק להתפלל בעדם. שמואל הקריב עולה והתפלל — וה׳ ענה לו.'},
+{t:'mc',q:'איך הושיע ה׳ את ישראל מהפלשתים?',o:['הרעים בקול גדול על הפלשתים ובלבל אותם','הוריד ברד כבד','עצר את השמש','שלח מלאך עם חרב'],w:'בזמן הקרבת העולה ה׳ הרעים בקול גדול והפלשתים נבהלו. לפי מצודת דוד — הם הובסו עוד לפני שישראל הגיעו אליהם.'},
+{t:'mc',q:'מה שם האבן שהציב שמואל בין המצפה ובין השן?',o:['אבן העזר','אבן השתייה','אבן הראשה','אבן הזיכרון'],w:'אבן העזר היא אבן זיכרון והודיה לה׳ על הניצחון ועל הישועה.'},
+{t:'who',q:'״עד הנה עזרנו ה׳״',o:['שמואל','זקני ישראל','אלעזר בן אבינדב','שאול'],w:'שמואל אמר זאת כשהציב את אבן העזר אחרי הניצחון.'},
+{t:'tf',q:'אחרי הניצחון, הפלשתים לא העזו להיכנס לגבול ישראל כל ימי שמואל.',a:true,w:'נכון. וגם הערים מעקרון ועד גת חזרו לישראל, והיה שלום בין ישראל לאמורי.'},
+{t:'tf',q:'אחרי המלחמה לקחו הפלשתים מישראל את הערים מעקרון ועד גת.',a:false,w:'להפך! הערים מעקרון ועד גת הוחזרו לישראל.'},
+{t:'mc',q:'באילו ערים סבב שמואל מדי שנה כדי לשפוט את ישראל?',o:['בית אל, הגלגל והמצפה','באר שבע, חברון ושכם','שילה, בית שמש וגת','יריחו, עכו ובית לחם'],w:'אחרי הסיבוב חזר שמואל לביתו ברמה. גם שם שפט את ישראל, ושם בנה מזבח לה׳.'},
+{t:'ord',q:'סדרו את אירועי פרק ז׳ לפי הסדר:',o:['הארון מגיע לקריית יערים','שמואל קורא לעם לחזור בתשובה','כל ישראל מתקבצים במצפה','הפלשתים עולים למלחמה','ה׳ מרעים בקול גדול על הפלשתים','שמואל מציב את אבן העזר'],w:'המסר של פרק ז׳: כשעם ישראל חוזר בתשובה ומתפלל, ה׳ עוזר לו ומושיע אותו מאויביו.'}
+]},
+{id:'h',ch:'פרק ח׳',title:'בקשת המלך',icon:'ask',done:'כל הכבוד — סיימת את פרק ח׳!',
+facts:['שמואל הזקין ומינה את בניו, יואל ואביה, לשופטים בבאר שבע.','״ויטו אחרי הבצע, ויקחו שוחד, ויטו משפט״. לפי רש״י: הם לא סבבו בין הערים כמו אביהם.','הזקנים: ״שימה לנו מלך לשפטנו ככל הגוים״ — כי שמואל זקן, ובניו לא הלכו בדרכיו.','ה׳ לשמואל: ״לא אותך מאסו, כי אותי מאסו ממלוך עליהם״.','משפט המלך: ייקח בנים, בנות, שדות וכרמים, מעשרות, עבדים — ״ואתם תהיו לו לעבדים״.','העם מתעקש: רוצים מלך שישפוט אותם ויצא לפניהם למלחמה.','הבעיה לא במלך עצמו — התורה מצווה למנות מלך — אלא במניע: ״ככל הגוים״.'],
+qs:[
+{t:'mc',q:'את מי מינה שמואל לשופטים כשהזקין?',o:['את בניו, יואל ואביה','את חפני ופנחס','את אלעזר ואבינדב','את שאול ויונתן'],w:'שמואל מינה את שני בניו: יואל הבכור ואביה השני.'},
+{t:'mc',q:'היכן שפטו בני שמואל?',o:['בבאר שבע','ברמה','במצפה','בבית אל'],w:'שמואל הציב את בניו לשופטים בבאר שבע.'},
+{t:'match',q:'מה פירוש החטאים של בני שמואל? התאימו:',p:[['״ויטו אחרי הבצע״','רדפו אחרי כסף וממון'],['״ויקחו שוחד״','קיבלו שוחד מאנשים'],['״ויטו משפט״','עיוותו את הדין ולא שפטו בצדק']],w:'זה לפי הפשט — מה שכתוב בפסוק.'},
+{t:'mc',q:'לפי רש״י וחז״ל, מה הייתה באמת הטעות של בני שמואל?',o:['לא סבבו בין הערים כמו אביהם, והעם נאלץ לשלם לסופרים ולמשרתים שלהם','עבדו עבודה זרה','ברחו מהמלחמה בפלשתים','לקחו את ארון ה׳ לבאר שבע'],w:'לפי הדרש הם לא חטאו ממש, אלא לא הלכו בדרכי אביהם. לא מספיק להיות בן של מנהיג גדול — צריך להמשיך את דרכו.'},
+{t:'who',q:'״שימה לנו מלך לשפטנו ככל הגוים״',o:['זקני ישראל','בני הבליעל','שאול','הפלשתים'],w:'זקני ישראל התאספו ובאו אל שמואל לרמה.'},
+{t:'mc',q:'מהן שתי הסיבות שנתנו הזקנים לבקשת מלך?',o:['שמואל זקן, ובניו לא הלכו בדרכיו','הפלשתים חזקים, והארון אבד','שמואל חולה, ואין לו בנים','שאול גבוה, והעם אוהב אותו'],w:'״הנה אתה זקנת, ובניך לא הלכו בדרכיך״.'},
+{t:'mc',q:'מה הייתה הבעיה בבקשת העם?',o:['הם רצו מלך כדי להיות ״ככל הגוים״','התורה אוסרת למנות מלך','הם רצו ששמואל עצמו יהיה המלך','הם ביקשו מלך מהפלשתים'],w:'הבעיה הייתה במניע: הרצון להיות כמו הגויים, וחוסר אמון בהנהגת ה׳.'},
+{t:'tf',q:'התורה אוסרת על עם ישראל למנות מלך.',a:false,w:'התורה דווקא מצווה על מינוי מלך. הבעיה הייתה בדרך ובמניע של הבקשה.'},
+{t:'mc',q:'איך הגיב שמואל לבקשת העם?',o:['הדבר היה רע בעיניו, והוא התפלל לה׳','שמח מאוד ומשח מלך מיד','כעס ועזב את ישראל','שלח את בניו לשפוט בכל הארץ'],w:'״וירע הדבר בעיני שמואל... ויתפלל שמואל אל ה׳״.'},
+{t:'who',q:'״כי לא אותך מאסו, כי אותי מאסו ממלוך עליהם״',o:['ה׳ אמר לשמואל','שמואל אמר לזקנים','הזקנים אמרו לשמואל','שאול אמר לנערו'],w:'ה׳ הסביר לשמואל שהעם לא דוחה אותו, אלא את מלכות ה׳. חשוב שהעם יבין שה׳ הוא המלך האמיתי של ישראל.'},
+{t:'mc',q:'לפי פרשת המלך בספר דברים, איזה מאלה אינו אחד משלושת האיסורים על המלך?',o:['לא ייצא למלחמה','לא ירבה לו סוסים','לא ירבה לו נשים','לא ירבה לו כסף וזהב'],w:'שלושת האיסורים: לא להרבות סוסים, לא להרבות נשים, לא להרבות כסף וזהב.'},
+{t:'match',q:'התאימו כל איסור על המלך לסיבה שלו:',p:[['לא להרבות סוסים','שלא יחזיר את העם למצרים ולא יבטח רק בכוח הצבא'],['לא להרבות נשים','שלא יסור לבבו מעבודת ה׳'],['לא להרבות כסף וזהב','שלא ירום לבבו ויתגאה']],w:'המטרה: שהמלך יישאר עניו, ירא שמיים, ויזכור שגם הוא כפוף לתורה.'},
+{t:'mc',q:'מה עוד מצווה התורה על המלך?',o:['לכתוב לעצמו ספר תורה ולקרוא בו כל ימי חייו','לגור רק בירושלים','לא לצאת מהארמון','להחליף שופטים כל שנה'],w:'ועוד: המלך צריך להיות ״מקרב אחיך״ — מעם ישראל.'},
+{t:'mc',q:'שמואל מזהיר מ״משפט המלך״. מה הוא לא אמר שהמלך ייקח?',o:['את הבתים של העם','את הבנים — לצבא ולמרכבות','את הבנות — לרקחות, לטבחות ולאופות','מעשר מהתבואה ומהצאן'],w:'המלך ייקח בנים, בנות, שדות, כרמים וזיתים, מעשרות, עבדים, שפחות ובהמות — ״ואתם תהיו לו לעבדים״.'},
+{t:'mc',q:'מה ענה העם לאזהרות של שמואל?',o:['״לא! כי אם מלך יהיה עלינו״','הסכימו לוותר על המלך','ביקשו ששמואל ימנה שוב את בניו','אמרו שיחשבו על זה עוד שנה'],w:'העם התעקש: רוצים להיות ככל הגויים, שהמלך ישפוט אותם ויצא לפניהם למלחמה. וה׳ אמר לשמואל: שמע בקולם.'}
+]},
+{id:'t',ch:'פרק ט׳',title:'האתונות האבודות',icon:'donkey',done:'האתונות נמצאו — סיימת את פרק ט׳!',
+facts:['שאול בן קיש, משבט בנימין: ״בחור וטוב״, ״משכמו ומעלה גבוה מכל העם״.','האתונות של קיש אובדות. שאול ואחד הנערים יוצאים לחפש.','בארץ צוף שאול רוצה לחזור, כי אביו כבר דואג להם. הנער מציע ללכת לאיש האלוקים.','״הרואה״ הוא שמואל. פעם קראו לנביא ״רואה״.','נערות ששואבות מים: מהרו — הוא עולה לבמה לזבח.','ה׳ גילה לשמואל יום קודם: ״כעת מחר אשלח אליך איש מארץ בנימין״.','הרמזים: האתונות נמצאו, ״ולמי כל חמדת ישראל״, ראש הקרואים, השוק. ושאול: ״הלוא בן ימיני אנכי...״'],
+qs:[
+{t:'mc',q:'שאול הוא בנו של...',o:['קיש','אבינדב','ישי','אלקנה'],w:'שאול בן קיש, וקיש בן אביאל — איש חשוב ובעל רכוש.'},
+{t:'mc',q:'מאיזה שבט היה שאול?',o:['בנימין','יהודה','אפרים','לוי'],w:'שאול היה משבט בנימין — ״מקטני שבטי ישראל״.'},
+{t:'mc',q:'איך מתואר שאול בפסוקים?',o:['בחור וטוב, ומשכמו ומעלה גבוה מכל העם','נמוך, אדמוני ויפה עיניים','זקן וחכם','גיבור חיל שכבר ניצח את הפלשתים'],w:'שאול היה בחור יפה, וגבוה במיוחד — ״משכמו ומעלה״.'},
+{t:'mc',q:'מה אבד לקיש, אבי שאול?',o:['האתונות','הכבשים','הגמלים','הסוסים'],w:'קיש שלח את שאול לחפש את האתונות האבודות.'},
+{t:'mc',q:'מה ביקש קיש משאול?',o:['לקחת אחד הנערים ולחפש את האתונות','ללכת לשמואל ולבקש להיות מלך','להביא מנחה למשכן','לשמור על הצאן בשדה'],w:'שאול שמע בקול אביו ויצא לחפש עם אחד הנערים (המשרתים).'},
+{t:'mc',q:'מה אמר שאול לנערו כשהגיעו לארץ צוף?',o:['בוא נחזור, כי אבא כבר דואג לנו ולא לאתונות','בוא נמשיך עד הים','בוא נלך לבית לחם','בוא נישן כאן הלילה'],w:'״לכה ונשובה, פן יחדל אבי מן האתונות ודאג לנו״ — שאול היה אחראי ודאג לאביו.'},
+{t:'mc',q:'מה הציע הנער?',o:['ללכת לאיש האלוקים שבעיר, כי כל מה שהוא אומר מתקיים','לקנות אתונות חדשות','לשאול את הפלשתים','לחזור הביתה מיד'],w:'הנער גם הציע להביא לאיש האלוקים מתנה קטנה.'},
+{t:'tf',q:'שאול סירב להצעת הנער, והם חזרו הביתה.',a:false,w:'שאול הסכים, והשניים הלכו לעיר לחפש את שמואל.'},
+{t:'mc',q:'מיהו ״הרואה״ ולמה נקרא כך?',o:['שמואל — לנביא קראו פעם ״רואה״, כי הוא רואה דברים נסתרים','שאול — כי היה גבוה וראה רחוק','קיש — כי ראה שהאתונות אבדו','הנער — כי ראה את העיר ראשון'],w:'״כי לנביא היום ייקרא לפנים הרואה״ — רואה ונביא הם שני כינויים לאדם שמקבל נבואה מה׳.'},
+{t:'mc',q:'את מי פגשו שאול והנער כשעלו לעיר?',o:['נערות שיצאו לשאוב מים','חבורת נביאים','שלושה אנשים עם גדיים','את זקני ישראל'],w:'הם שאלו את הנערות: ״היש בזה הרואה?״'},
+{t:'mc',q:'מה אמרו הנערות?',o:['מהרו! הוא עולה לבמה לזבח, והעם לא יאכל עד שיברך','הוא לא בעיר היום','האתונות אצלנו','לכו לרמה'],w:'לפי מצודת דוד — אפשר למצוא אותו בביתו לפני שהוא עולה לבמה, ולכן כדאי למהר.'},
+{t:'mc',q:'איך ידע שמואל שיבוא שאול?',o:['ה׳ גילה לו יום קודם: ״כעת מחר אשלח אליך איש מארץ בנימין״','הנערות סיפרו לו','קיש שלח לו שליח','הוא ראה את שאול מרחוק כי היה גבוה'],w:'וכשראה שמואל את שאול, ה׳ אמר לו: ״הנה האיש אשר אמרתי אליך״.'},
+{t:'mc',q:'מה יהיה תפקידו של שאול לפי דברי ה׳ לשמואל?',o:['נגיד על ישראל, שיושיע אותם מיד פלשתים','כהן גדול במשכן','שופט בבאר שבע','שומר ארון ה׳'],w:'ה׳ שמע את צעקת ישראל וראה את צרתם מהפלשתים, ולכן שלח להם מנהיג.'},
+{t:'mc',q:'איזה מאלה לא היה רמז של שמואל לשאול שה׳ בחר בו?',o:['נתן לו כתר זהב','אמר לו שהאתונות נמצאו','אמר: ״ולמי כל חמדת ישראל? הלוא לך״','הושיב אותו בראש הקרואים ונתן לו את השוק'],w:'ארבעת הרמזים: האתונות נמצאו, ״ולמי כל חמדת ישראל״, המקום בראש הקרואים, ומנת השוק שנשמרה בשבילו.'},
+{t:'who',q:'״הלוא בן ימיני אנכי, מקטני שבטי ישראל, ומשפחתי הצעירה מכל משפחות שבטי בנימין״',o:['שאול','הנער','שמואל','קיש'],w:'שאול לא הבין למה מכבדים אותו כך — זה מלמד על הצניעות שלו.'},
+{t:'mc',q:'מה למדנו על האופי של שאול בפרק ט׳?',o:['צנוע, אחראי ודואג לאביו','גאוותן שרצה להיות מלך','עצלן שלא רצה לחפש','כועס ונוקם'],w:'הוא דאג לאביו, וגם לא מיהר להתגאות כששמואל רמז לו על המלוכה.'}
+]},
+{id:'y',ch:'פרק י׳',title:'המלכת שאול',icon:'oil',done:'יחי המלך! סיימת את פרק י׳!',
+facts:['שמואל מושח את שאול בשמן לנגיד, ונותן לו שלושה אותות.','קבורת רחל: שני אנשים — האתונות נמצאו, ואביך דואג לך.','אלון תבור: שלושה אנשים עולים לבית אל — שלושה גדיים, שלוש ככרות לחם, נבל יין. נותנים לשאול שתי ככרות.','גבעת האלוהים: חבורת נביאים עם כלי נגינה — שאול מתנבא ונהפך ״לאיש אחר״.','״הגם שאול בנביאים?״ — ״ומי אביהם?״ (נבואה לא עוברת בירושה).','לדודו סיפר רק על האתונות — מצניעות.','במצפה, בגורל: שבט בנימין ← משפחת המטרי ← שאול בן קיש. ״הנה הוא נחבא אל הכלים״.','אנשי החיל הלכו אחריו. בני בליעל: ״מה יושיענו זה?״ — ושאול: ״ויהי כמחריש״.'],
+qs:[
+{t:'mc',q:'במה משח שמואל את שאול?',o:['בשמן','ביין','במים','בדבש'],w:'שמואל לקח את פך השמן, יצק על ראשו של שאול, ואמר שה׳ משח אותו לנגיד.'},
+{t:'mc',q:'למה נתן שמואל לשאול שלושה אותות?',o:['כדי לחזק אותו ולהוכיח לו שה׳ בחר בו','כדי שימצא את הדרך הביתה','כדי לבחון אם הוא חכם','כדי שידע איפה הפלשתים'],w:'בסוף שלושת האותות שאול יבין שהכול קרה בדיוק כמו ששמואל אמר — ויתחזק באמונה שה׳ בחר בו.'},
+{t:'match',q:'התאימו כל אות למקום שבו הוא קרה:',p:[['ליד קבורת רחל','שני אנשים: האתונות נמצאו, ואביך דואג לך'],['באלון תבור','שלושה אנשים עולים לבית אל ונותנים לו שתי ככרות לחם'],['בגבעת האלוהים','חבורת נביאים עם כלי נגינה — ושאול מתנבא']],w:'קבורת רחל, אלון תבור, גבעת האלוהים — זה הסדר.'},
+{t:'mc',q:'מה נשאו שלושת האנשים שעלו לבית אל?',o:['שלושה גדיים, שלוש ככרות לחם ונבל יין','שני גדיים, שלוש ככרות לחם ושני נבלי יין','שלוש אתונות ושלושה כדי מים','שבעה כבשים ושק קמח'],w:'אחד נשא שלושה גדיים, אחד שלוש ככרות לחם, ואחד נבל יין.'},
+{t:'mc',q:'כמה ככרות לחם נתנו לשאול?',o:['שתיים','אחת','שלוש','שבע'],w:'״ונתנו לך שתי לחם, ולקחת מידם״.'},
+{t:'ord',q:'סדרו את שלושת האותות לפי הסדר שבו קרו:',o:['קבורת רחל — שני אנשים','אלון תבור — שלושה אנשים','גבעת האלוהים — חבורת נביאים'],w:'כל שלושת האותות התקיימו בדיוק כמו ששמואל אמר.'},
+{t:'mc',q:'מה קרה לשאול בגבעת האלוהים?',o:['רוח ה׳ צלחה עליו, הוא התנבא ונהפך לאיש אחר','הוא מצא את האתונות','הוא נלחם בנציב הפלשתים','הוא נמשח בפעם השנייה'],w:'הנביאים ירדו מהבמה ולפניהם נבל, תוף, חליל וכינור — ושאול התנבא איתם.'},
+{t:'who',q:'״מה זה היה לבן קיש? הגם שאול בנביאים?״',o:['האנשים שהכירו את שאול','בני הבליעל','שמואל','דודו של שאול'],w:'הם הופתעו, כי הכירו את שאול כאדם רגיל ולא כנביא.'},
+{t:'mc',q:'איש אחד ענה להם: ״ומי אביהם?״. מה הכוונה לפי רש״י?',o:['וכי נבואה עוברת בירושה? היא באה מאת ה׳','מי האבא של הנביאים — שמואל','איפה האבא של שאול','מי ישלם לנביאים'],w:'לא צריך שאבא שלך יהיה נביא כדי להתנבא — הנבואה היא מאת ה׳.'},
+{t:'mc',q:'מתי אומרים ״הגם שאול בנביאים?״',o:['כשמישהו עושה פתאום משהו מפתיע שלא מתאים למה שמכירים ממנו','כשמישהו מאחר','כשמישהו אוהב מוזיקה','כשמישהו גבוה מאוד'],w:'לפי מצודת דוד: אדם שמגיע למעלה חדשה שלא הורגל בה. למשל: ילד שקט שפתאום נואם יפה מול כל הכיתה.'},
+{t:'tf',q:'שאול סיפר לדודו ששמואל משח אותו למלך.',a:false,w:'הוא סיפר רק שהאתונות נמצאו — ״ואת דבר המלוכה לא הגיד לו״. לפי רש״י: מצניעות.'},
+{t:'mc',q:'היכן נערכה המלכת שאול?',o:['במצפה','בגבעה','ברמה','בבית אל'],w:'שמואל אסף את העם אל ה׳ במצפה — אותו מקום שבו חזרו בתשובה בפרק ז׳.'},
+{t:'ord',q:'הגורל במצפה: סדרו לפי הסדר מה נבחר:',o:['שבט בנימין','משפחת המטרי','שאול בן קיש'],w:'לפי מצודת דוד, שמות השבטים הובאו לפני האורים והתומים. כך ראו כולם שה׳ בחר בשאול.'},
+{t:'who',q:'״הנה הוא נחבא אל הכלים״',o:['ה׳ ענה לעם','שמואל אמר לשאול','בני הבליעל צעקו','דודו של שאול'],w:'לא מצאו את שאול. העם שאל בה׳ איפה הוא, וה׳ ענה שהוא מתחבא.'},
+{t:'match',q:'רש״י מביא שני פירושים: היכן התחבא שאול ולמה? התאימו:',p:[['בין החפצים והכלים של האנשים','ברח מן הגדולה ומהכבוד'],['ליד האורים והתומים','חשש שאינו ראוי, ורצה שה׳ יבדוק זאת']],w:'שני הפירושים מלמדים על הצניעות של שאול ועל החשש שלו מתפקיד המלוכה.'},
+{t:'match',q:'איך הגיבו לבחירת שאול? התאימו:',p:[['אנשי החיל','הלכו אחריו ותמכו בו'],['בני הבליעל','״מה יושיענו זה?״ — ולא הביאו לו מנחה'],['שאול','״ויהי כמחריש״ — שתק ולא הגיב']],w:'שאול לא התעמת עם מי שזלזל בו — זה מלמד על האיפוק שלו.'},
+{t:'mc',q:'לאן חזר שאול בסוף הפרק?',o:['לביתו בגבעה, ואנשי החיל הלכו איתו','לרמה, לבית שמואל','למצפה','לבית אל'],w:'לפני כן שמואל אמר לעם את משפט המלוכה וכתב אותו בספר.'},
+{t:'tf',q:'שמואל כתב את משפט המלוכה בספר.',a:true,w:'שמואל אמר לעם את משפט המלוכה, כתב אותו בספר, ושלח את העם הביתה.'}
+]},
+{id:'k',ch:'שלב הסיום',title:'אתגר הכתר',icon:'crown',done:'עברת את אתגר הכתר!',
+facts:['שאלות מעורבבות מכל ארבעת הפרקים.','שאלות ״באיזה פרק זה קרה?״','ציר הזמן — בשני חלקים. זה חשוב מאוד למבחן!','טיפ: פרק ז׳ — תשובה וניצחון. פרק ח׳ — בקשת המלך. פרק ט׳ — שאול פוגש את שמואל. פרק י׳ — המלכת שאול.']}
+];
+const LVM=Object.fromEntries(LV.map(l=>[l.id,l]));
+const NEXT={z:'h',h:'t',t:'y',y:'k'};
+const POS={z:[300,560],h:[110,450],t:[290,330],y:[115,215],k:[215,88]};
+const CHN=['פרק ז׳','פרק ח׳','פרק ט׳','פרק י׳'], CHT=['תשובה וניצחון על הפלשתים','בקשת המלך','שאול פוגש את שמואל','המלכת שאול'];
+const CH=[['ארון ה׳ נשאר בקריית יערים עשרים שנה',0],['ההתכנסות לתשובה במצפה',0],['הרעם הגדול על הפלשתים',0],['אבן העזר',0],['יואל ואביה שופטים בבאר שבע',1],['״שימה לנו מלך לשפטנו ככל הגוים״',1],['משפט המלך',1],['האתונות של קיש אובדות',2],['הנערות ששואבות מים',2],['״ולמי כל חמדת ישראל?״',2],['שלושת האותות',3],['״הגם שאול בנביאים?״',3],['הגורל במצפה',3],['״הנה הוא נחבא אל הכלים״',3]];
+const TYPES={mc:'שאלה אמריקאית',who:'מי אמר?',tf:'נכון או לא נכון?',ch:'באיזה פרק?',ord:'סדרו לפי הסדר',match:'התאימו זוגות'};
+
+const Q={};
+LV.forEach(l=>(l.qs||[]).forEach((q,i)=>{q.id=l.id+i;q.lv=l.id;if(q.t==='tf'){q.o=['נכון','לא נכון'];q.c=q.a?0:1;q.fix=1}Q[q.id]=q}));
+CH.forEach(([x,c],i)=>{Q['c'+i]={id:'c'+i,lv:'k',t:'ch',q:x,o:CHN,c,fix:1,w:`זה ב${CHN[c]}: ${CHT[c]}.`}});
+Q.t1={id:'t1',lv:'k',t:'ord',q:'ציר הזמן, חלק א׳ — סדרו לפי הסדר:',o:['ארון הברית מגיע לקריית יערים','שמואל קורא לעם לחזור בתשובה','ניצחון על הפלשתים במצפה','שמואל מציב את אבן העזר','בני שמואל מתמנים לשופטים וחוטאים'],w:'ארבעת הראשונים בפרק ז׳, והאחרון בתחילת פרק ח׳.'};
+Q.t2={id:'t2',lv:'k',t:'ord',q:'ציר הזמן, חלק ב׳ — סדרו לפי הסדר:',o:['זקני ישראל מבקשים מלך','שמואל מזהיר מפני משפט המלך','שאול יוצא לחפש את האתונות','שמואל מושח את שאול ונותן לו אותות','שאול נבחר בגורל במצפה'],w:'פרק ח׳: בקשת המלך ומשפט המלך. פרק ט׳: האתונות. פרק י׳: המשיחה, האותות והגורל.'};
+
+/* ---------- שמירה ---------- */
+const KEY='masa-keter-v1';
+const fresh=()=>({stars:{},best:{},missed:[],mute:false});
+let save=(()=>{try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return fresh()}})();
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+let run=null, cur='z';
+
+/* ---------- צלילים ---------- */
+let ac=null;
+const SND={good:[[660,0,.12,'triangle',.2],[990,.1,.2,'triangle',.2]],bad:[[260,0,.16,'square',.05],[180,.14,.26,'square',.05]],tick:[[880,0,.07,'sine',.15]],win:[[523,0,.14,'triangle',.2],[659,.14,.14,'triangle',.2],[784,.28,.14,'triangle',.2],[1047,.42,.5,'triangle',.22]]};
+function sfx(k){if(save.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;for(const[f,t,d,ty,v]of SND[k]){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(v,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.05)}}catch(e){}}
+function sndUI(){const b=$('#snd');b.setAttribute('aria-pressed',String(!save.mute));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${save.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`}
+
+/* ---------- מסכים ---------- */
+function show(n){for(const s of['home','intro','play','end'])$('#'+s).hidden=s!==n;window.scrollTo(0,0)}
+
+function renderHome(){
+ const first=LV.find(l=>!(save.stars[l.id]>0));
+ $('#nodes').innerHTML=LV.map(l=>{const[x,y]=POS[l.id],s=save.stars[l.id]||0;return `<button class="node${s?' done':''}${first&&first.id===l.id?' next':''}" data-lv="${l.id}" style="left:${x/4}%;top:${y/6.8}%" aria-label="${esc(l.ch+': '+l.title)}, ${s} כוכבים מתוך 3"><span class="ring">${ICON[l.icon]}</span><span class="lab"><b>${esc(l.ch)}</b>${esc(l.title)}<span class="st">${[1,2,3].map(n=>starSvg(n<=s)).join('')}</span></span></button>`}).join('');
+ const tot=LV.reduce((a,l)=>a+(save.stars[l.id]||0),0);
+ $('#tot').textContent=`${tot} / 15`;
+ LV.forEach(l=>$('#j'+l.id).setAttribute('class','jw'+(save.stars[l.id]?' on':'')));
+ const m=save.missed.filter(id=>Q[id]);save.missed=m;
+ $('#rev').hidden=!m.length;$('#rev').textContent=`חזרה על טעויות (${m.length})`;
+ $('#go').textContent=!first?'שחק שוב':tot?`להמשיך: ${first.title}`:'יאללה, מתחילים!';
+ const b=$('#banner');
+ if(!first){b.hidden=false;b.textContent=tot===15?'15 כוכבים מתוך 15 — אתה מוכן למבחן! בהצלחה!':'השלמת את כל המסע! עכשיו נסה להגיע ל־3 כוכבים בכל תחנה.'}else b.hidden=true;
+}
+
+function openIntro(id){
+ const l=LVM[id];cur=id;
+ $('#in-icon').innerHTML=ICON[l.icon];$('#in-ch').textContent=l.ch;$('#in-title').textContent=l.title;
+ $('#in-facts').innerHTML=l.facts.map(f=>`<li>${esc(f)}</li>`).join('');
+ $('#in-n').textContent=`${id==='k'?20:l.qs.length} שאלות`;
+ show('intro');
+}
+
+function buildK(){
+ let ids=[];
+ ['z','h','t','y'].forEach(l=>ids.push(...shuffle(LVM[l].qs.filter(q=>q.t!=='ord').map(q=>q.id)).slice(0,3)));
+ ids.push(...shuffle(CH.map((_,i)=>'c'+i)).slice(0,6));
+ return [...shuffle(ids),'t1','t2'];
+}
+
+function startRun(id){
+ let ids=id==='k'?buildK():id==='r'?shuffle(save.missed.filter(x=>Q[x])).slice(0,20):LVM[id].qs.map(q=>q.id);
+ if(!ids.length){renderHome();show('home');return}
+ run={lv:id,q:ids,rp:ids.map(()=>false),i:0,score:0,streak:0,max:0,wrong:[],ans:false};
+ show('play');renderQ();
+}
+
+function hud(){
+ const l=LVM[run.lv];
+ $('#h-title').textContent=l?`${l.ch} · ${l.title}`:'חזרה על טעויות';
+ $('#h-score').textContent=run.score;
+ $('#h-streak').hidden=run.streak<2;$('#h-sn').textContent=run.streak;
+ $('#track').style.setProperty('--p',(run.i+(run.ans?1:0))/run.q.length);
+ $('#h-count').textContent=`${Math.min(run.i+1,run.q.length)} / ${run.q.length}`;
+}
+
+function renderQ(){
+ const q=Q[run.q[run.i]];run.ans=false;
+ $('#qtype').textContent=TYPES[q.t]+(run.rp[run.i]?' · שאלת חזרה':'');
+ $('#fb').hidden=true;
+ const box=$('#qbody');box.onclick=null;
+ if(q.t==='ord')order(q,box);else if(q.t==='match')match(q,box);else choice(q,box);
+ hud();
+}
+
+function choice(q,box){
+ const idx=q.fix?q.o.map((_,i)=>i):shuffle(q.o.map((_,i)=>i));
+ const c=q.c||0;
+ $('#qtext').textContent=q.t==='who'?'מי אמר את זה?':q.t==='ch'?'באיזה פרק זה קרה?':q.q;
+ const top=q.t==='who'?`<p class="quote">${esc(q.q)}</p>`:q.t==='ch'?`<p class="item">${esc(q.q)}</p>`:'';
+ const cls=q.t==='tf'?'two':q.t==='ch'?'four':'';
+ box.innerHTML=`${top}<div class="opts ${cls}">${idx.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div>`;
+ box.onclick=e=>{
+  const b=e.target.closest('.opt');if(!b||run.ans)return;
+  const ok=+b.dataset.i===c;
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===c)x.classList.add('ok')});
+  if(!ok)b.classList.add('bad');
+  box.querySelector('.opts').classList.add('dim');
+  result(ok,ok?'':`<p>התשובה הנכונה: <b>${esc(q.o[c])}</b></p>`);
+ };
+}
+
+function order(q,box){
+ $('#qtext').textContent=q.q;
+ let items=q.o.map((t,i)=>({t,i}));
+ do{items=shuffle(items)}while(items.length>1&&items.every((x,n)=>x.i===n));
+ const picked=[];
+ box.innerHTML='<p class="hint">לחצו על האירועים לפי הסדר. לחיצה על אירוע שכבר בחרתם מחזירה אותו.</p><div class="pool"></div><ol class="slots"></ol><button class="btn gold" id="chk" disabled>בדיקה</button>';
+ const slots=box.querySelector('.slots'),pool=box.querySelector('.pool'),chk=box.querySelector('#chk');
+ const draw=()=>{
+  slots.innerHTML=items.map((_,n)=>picked[n]?`<li><button class="slot" data-n="${n}"><b>${n+1}</b>${esc(picked[n].t)}</button></li>`:`<li><div class="slot empty"><b>${n+1}</b>${n===picked.length?'בחרו מה בא עכשיו':''}</div></li>`).join('');
+  pool.innerHTML=items.filter(x=>!picked.includes(x)).map(x=>`<button class="chip" data-i="${x.i}">${esc(x.t)}</button>`).join('');
+  chk.disabled=picked.length<items.length;
+ };
+ draw();
+ box.onclick=e=>{
+  if(run.ans)return;
+  const ch=e.target.closest('.chip'),sl=e.target.closest('button.slot');
+  if(ch){picked.push(items.find(x=>x.i===+ch.dataset.i));sfx('tick');draw()}
+  else if(sl){picked.splice(+sl.dataset.n,1);draw()}
+  else if(e.target.closest('#chk')&&picked.length===items.length){
+   const ok=picked.every((x,n)=>x.i===n);
+   slots.querySelectorAll('button.slot').forEach((b,n)=>{b.disabled=true;b.classList.add(picked[n].i===n?'ok':'bad')});
+   chk.hidden=true;
+   result(ok,ok?'':`<p>הסדר הנכון:</p><ol>${q.o.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`);
+  }
+ };
+}
+
+function match(q,box){
+ $('#qtext').textContent=q.q;
+ let vals=q.p.map((_,i)=>i);
+ do{vals=shuffle(vals)}while(vals.length>1&&vals.every((v,n)=>v===n));
+ box.innerHTML=`<p class="hint">בחרו פריט בטור הימני, ואז את ההתאמה שלו בטור השמאלי.</p><div class="match"><div class="col">${q.p.map((p,i)=>`<button class="mk" data-k="${i}">${esc(p[0])}</button>`).join('')}</div><div class="col">${vals.map(i=>`<button class="mv" data-v="${i}">${esc(q.p[i][1])}</button>`).join('')}</div></div>`;
+ let sk=null,sv=null,miss=0,done=0;
+ box.onclick=e=>{
+  const b=e.target.closest('.mk,.mv');if(!b||b.disabled||run.ans)return;
+  const isK=b.classList.contains('mk');
+  box.querySelectorAll(isK?'.mk':'.mv').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');
+  if(isK)sk=+b.dataset.k;else sv=+b.dataset.v;
+  if(sk===null||sv===null)return;
+  const K=box.querySelector(`.mk[data-k="${sk}"]`),V=box.querySelector(`.mv[data-v="${sv}"]`);
+  K.classList.remove('sel');V.classList.remove('sel');
+  if(sk===sv){done++;[K,V].forEach(x=>{x.classList.add('ok');x.disabled=true;x.dataset.pair=done});
+   if(done===q.p.length)result(miss===0,miss?'<p>היו כמה טעויות בדרך — עכשיו כל הזוגות במקום.</p>':'');else sfx('tick');}
+  else{miss++;sfx('bad');[K,V].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake','bad');setTimeout(()=>x.classList.remove('bad'),650)})}
+  sk=sv=null;
+ };
+}
+
+const PRAISE=['מצוין!','כל הכבוד!','בול!','יפה מאוד!','אלוף!','נכון מאוד!','תותח!'];
+const OOPS=['כמעט!','לא נורא, לומדים מזה.','אופס, לא הפעם.','טעות קטנה, ממשיכים!'];
+const STREAK={3:'שלוש ברצף!',5:'חמש ברצף! האתון רוקדת!',8:'שמונה ברצף! מדהים!',10:'עשר ברצף! אתה מלך!',15:'חמש־עשרה ברצף! בלתי נעצר!'};
+
+function bump(c){const d=$('#donk');d.classList.remove('hop','sad');void d.offsetWidth;d.classList.add(c)}
+
+function result(ok,extra){
+ if(run.ans)return;run.ans=true;
+ const id=run.q[run.i],retry=run.rp[run.i],q=Q[id];let pts=0,note='';
+ if(ok){run.streak++;run.max=Math.max(run.max,run.streak);pts=(retry?5:10)+(run.streak>=3?Math.min(run.streak-2,5)*2:0);run.score+=pts;if(!retry)save.missed=save.missed.filter(x=>x!==id);sfx('good');bump('hop')}
+ else{run.streak=0;if(!retry){run.wrong.push(id);if(!save.missed.includes(id))save.missed.push(id);run.q.push(id);run.rp.push(true);note='השאלה הזאת תחזור בסוף השלב.'}sfx('bad');bump('sad')}
+ persist();
+ const fb=$('#fb');fb.classList.toggle('no',!ok);
+ $('#fb-head').textContent=ok?(STREAK[run.streak]||pick(PRAISE)):pick(OOPS);
+ $('#fb-pts').textContent=ok?`+${pts}`:'';$('#fb-pts').hidden=!ok;
+ $('#fb-body').innerHTML=(extra||'')+(q.w?`<p>${esc(q.w)}</p>`:'')+(note?`<p class="note">${note}</p>`:'');
+ $('#fb-next').textContent=run.i+1<run.q.length?'המשך':'לסיום השלב';
+ fb.hidden=false;hud();
+ $('#fb-next').focus({preventScroll:true});
+ fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+
+function next(){run.i++;if(run.i>=run.q.length)finish();else{renderQ();$('#play').scrollIntoView({block:'start',behavior:'auto'})}}
+
+const qLabel=q=>q.t==='who'?`מי אמר: ${q.q}`:q.t==='ch'?`באיזה פרק: ${q.q}`:q.q;
+function answerHtml(q){
+ if(q.t==='ord')return `<b>${q.o.map(esc).join(' ← ')}</b>`;
+ if(q.t==='match')return q.p.map(([a,b])=>`<b>${esc(a)}</b> — ${esc(b)}`).join('<br>');
+ return `<b>${esc(q.o[q.c||0])}</b>${q.w?'<br>'+esc(q.w):''}`;
+}
+
+function finish(){
+ const r=run,tot=r.rp.filter(x=>!x).length,good=tot-r.wrong.length,acc=tot?good/tot:1,st=acc>=.9?3:acc>=.7?2:1;
+ if(r.lv!=='r'){save.stars[r.lv]=Math.max(save.stars[r.lv]||0,st);save.best[r.lv]=Math.max(save.best[r.lv]||0,r.score)}
+ persist();run=null;
+ const l=LVM[r.lv];
+ $('#e-icon').innerHTML=ICON[l?l.icon:'scroll'];
+ $('#e-title').textContent=l?l.done:'סיימת את החזרה על הטעויות!';
+ $('#e-stars').innerHTML=[1,2,3].map(n=>starSvg(n<=st)).join('');
+ $('#e-stats').innerHTML=`<div><b>${good}/${tot}</b><span>נכון בניסיון הראשון</span></div><div><b>${r.score}</b><span>נקודות</span></div><div><b>${r.max}</b><span>הרצף הכי ארוך</span></div>`;
+ const miss=[...new Set(r.wrong)].map(id=>Q[id]);
+ $('#e-miss').innerHTML=miss.length?`<h3>כדאי לחזור על אלה</h3><ul>${miss.map(q=>`<li><p class="mq">${esc(qLabel(q))}</p><p class="ma">${answerHtml(q)}</p></li>`).join('')}</ul>`:'<p class="perfect">בלי אף טעות. מושלם!</p>';
+ const nx=NEXT[r.lv],en=$('#e-next');
+ en.hidden=!nx;if(nx){en.textContent=`לתחנה הבאה: ${LVM[nx].title}`;en.onclick=()=>openIntro(nx)}
+ const ag=$('#e-again');ag.hidden=r.lv==='r'&&!save.missed.length;ag.textContent=r.lv==='r'?`עוד חזרה (${save.missed.length})`:'שוב את השלב';ag.onclick=()=>startRun(r.lv);
+ show('end');sfx('win');if(st>=2)confetti();
+}
+
+function confetti(){
+ if(RM)return;
+ const C=['#f5b301','#4a9be0','#5f8a32','#d6336c','#ffffff','#e8590c'];
+ for(let i=0;i<70;i++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=C[i%C.length];s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--r',(Math.random()*720-360)+'deg');s.style.animationDuration=(1.6+Math.random()*1.4)+'s';s.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}
+}
+
+/* ---------- אירועים ---------- */
+$('#nodes').onclick=e=>{const b=e.target.closest('.node');if(b)openIntro(b.dataset.lv)};
+$('#go').onclick=()=>{const f=LV.find(l=>!(save.stars[l.id]>0));openIntro(f?f.id:'z')};
+$('#rev').onclick=()=>startRun('r');
+$('#in-go').onclick=()=>startRun(cur);
+$('#in-back').onclick=()=>{renderHome();show('home')};
+$('#h-map').onclick=()=>{run=null;renderHome();show('home')};
+$('#e-map').onclick=()=>{renderHome();show('home')};
+$('#fb-next').onclick=next;
+$('#snd').onclick=()=>{save.mute=!save.mute;persist();sndUI();sfx('tick')};
+let armed=0,armT;
+$('#reset').onclick=()=>{
+ const b=$('#reset');
+ if(!armed){armed=1;b.textContent='בטוח? לחצו שוב כדי למחוק את כל ההתקדמות';armT=setTimeout(()=>{armed=0;b.textContent='איפוס התקדמות'},4000);return}
+ clearTimeout(armT);armed=0;save=Object.assign(fresh(),{mute:save.mute});persist();b.textContent='איפוס התקדמות';renderHome();
+};
+
+/* ---------- הפעלה ---------- */
+const hot=window.claude?.hot;
+function start(d){
+ d=d||{};
+ if(d.save)save=Object.assign(fresh(),d.save);
+ sndUI();renderHome();
+ if(d.run&&d.run.q&&Q[d.run.q[d.run.i]]){run=d.run;show('play');if(run.ans)next();else renderQ()}
+ else show('home');
+ hot?.snapshot?.(()=>({save,run}));
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
