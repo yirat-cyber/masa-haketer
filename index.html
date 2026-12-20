@@ -144,6 +144,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:10px 16px 0}
 .pill{display:flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:99px;font-weight:600;background:rgba(10,30,70,.28);color:#fff}
 .pill svg{width:22px;height:22px}
 .pill.g{background:linear-gradient(180deg,#ffd23f,#f5b301);color:#2a1d00;box-shadow:0 3px 0 #b97f00}
+.top .backbtn{flex:none}
 .backbtn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:14px;min-height:44px;padding:6px 14px;font-weight:600}
 .backbtn svg{width:20px;height:20px}
 .track{position:relative;height:118px;margin:14px 0 4px;border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 8px 20px rgba(10,40,90,.15)}
@@ -253,7 +254,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:10px 16px 0}
 .cf{position:fixed;top:-14px;width:10px;height:14px;z-index:50;border-radius:2px;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-@media(max-width:600px){main{padding:8px 12px 0}.panel{padding:18px}.sheet .in{padding:18px}.med{width:64px;height:64px}.medin svg{width:38px;height:38px}.node{transform:translate(-50%,-32px);width:134px}.rib{font-size:13px}.rib b{font-size:14px}.token,.token svg{width:54px}.token svg{height:50px}.opt{font-size:17px}.crowncard>svg{width:100px;height:84px}.tot{font-size:40px}.track{height:108px}.hm{width:70px}.hm svg{width:66px;height:56px}.donk{inset-inline-start:calc(8px + var(--p,0) * (100% - 172px))}}
+@media(max-width:600px){.inner .brand .bt{display:none}main{padding:8px 12px 0}.panel{padding:18px}.sheet .in{padding:18px}.med{width:64px;height:64px}.medin svg{width:38px;height:38px}.node{transform:translate(-50%,-32px);width:134px}.rib{font-size:13px}.rib b{font-size:14px}.token,.token svg{width:54px}.token svg{height:50px}.opt{font-size:17px}.crowncard>svg{width:100px;height:84px}.tot{font-size:40px}.track{height:108px}.hm{width:70px}.hm svg{width:66px;height:56px}.donk{inset-inline-start:calc(8px + var(--p,0) * (100% - 172px))}}
 </style>
 </head>
 <body>
@@ -290,7 +291,8 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:10px 16px 0}
 </svg>
 
 <header class="top">
- <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36 L9 14 L18 23 L24 9 L30 23 L39 14 L41 36 Z" fill="url(#ggold)" stroke="#a36f00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="35" width="34" height="6" rx="2" fill="#e09a00" stroke="#a36f00" stroke-width="2"/><circle cx="24" cy="29" r="3" fill="#d6336c"/></svg>המסע אל הכתר</div>
+ <button class="backbtn" id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה</button>
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36 L9 14 L18 23 L24 9 L30 23 L39 14 L41 36 Z" fill="url(#ggold)" stroke="#a36f00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="35" width="34" height="6" rx="2" fill="#e09a00" stroke="#a36f00" stroke-width="2"/><circle cx="24" cy="29" r="3" fill="#d6336c"/></svg><span class="bt">המסע אל הכתר</span></div>
  <button class="icon-btn" id="snd" aria-label="צליל" aria-pressed="true"></button>
 </header>
 
@@ -384,7 +386,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:10px 16px 0}
     <p class="tag" id="in-tag"></p>
     <h3>מה חשוב לזכור?</h3>
     <ul class="facts" id="in-facts"></ul>
-    <div class="row"><button class="btn gold" id="in-go">יאללה, למשחק!</button><button class="btn ghost" id="in-back">חזרה למפה</button><span id="in-n" style="color:var(--mute)"></span></div>
+    <div class="row"><button class="btn gold" id="in-go">יאללה, למשחק!</button><button class="btn ghost" id="in-restart" hidden>להתחיל מההתחלה</button><button class="btn ghost" id="in-back">חזרה למפה</button><span id="in-n" style="color:var(--mute)"></span></div>
    </div>
   </div>
  </section>
@@ -603,7 +605,19 @@ function sfx(k){if(save.mute)return;try{ac=ac||new(window.AudioContext||window.w
 function sndUI(){const b=$('#snd');b.setAttribute('aria-pressed',String(!save.mute));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${save.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`}
 
 /* ---------- מסכים ---------- */
-function show(n){for(const s of['home','intro','play','end'])$('#'+s).hidden=s!==n;window.scrollTo(0,0)}
+let scr='home',hArmed=false;
+function show(n){
+ for(const s of['home','intro','play','end'])$('#'+s).hidden=s!==n;
+ scr=n;$('#back').hidden=n==='home';document.body.classList.toggle('inner',n!=='home');
+ if(n!=='home'&&!hArmed){try{history.pushState({masa:1},'');hArmed=true}catch(e){}}
+ else if(n==='home'&&hArmed){hArmed=false;try{history.back()}catch(e){}}
+ window.scrollTo(0,0);
+}
+function goBack(){
+ if(scr==='play'&&run&&run.lv!=='r')openIntro(run.lv);
+ else if(scr!=='home'){if(scr==='play')run=null;renderHome();show('home')}
+}
+addEventListener('popstate',e=>{hArmed=!!(e.state&&e.state.masa);if(!hArmed&&scr!=='home')goBack()});
 
 function renderHome(){
  const first=LV.find(l=>!(save.stars[l.id]>0));
@@ -626,6 +640,9 @@ function openIntro(id){
  $('#in-ch').textContent=l.ch;$('#in-title').textContent=l.title;$('#in-tag').textContent=l.fun||'';
  $('#in-facts').innerHTML=l.facts.map(f=>`<li><span>${esc(f)}</span></li>`).join('');
  $('#in-n').textContent=`${id==='k'?20:l.qs.length} שאלות`;
+ const res=!!(run&&run.lv===id);
+ $('#in-go').textContent=res?`להמשיך מהשאלה ${Math.min(run.i+1,run.q.length)}`:'יאללה, למשחק!';
+ $('#in-restart').hidden=!res;
  show('intro');
 }
 
@@ -805,7 +822,9 @@ $('#brk-scene').innerHTML=scene('brk');
 $('#nodes').onclick=e=>{const b=e.target.closest('.node');if(b)openIntro(b.dataset.lv)};
 $('#go').onclick=()=>{const f=LV.find(l=>!(save.stars[l.id]>0));openIntro(f?f.id:'z')};
 $('#rev').onclick=()=>startRun('r');
-$('#in-go').onclick=()=>startRun(cur);
+$('#in-go').onclick=()=>{if(run&&run.lv===cur)show('play');else startRun(cur)};
+$('#in-restart').onclick=()=>startRun(cur);
+$('#back').onclick=goBack;
 $('#in-back').onclick=()=>{renderHome();show('home')};
 $('#h-map').onclick=()=>{run=null;renderHome();show('home')};
 $('#e-map').onclick=()=>{renderHome();show('home')};
